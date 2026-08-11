@@ -1,0 +1,99 @@
+/* TypeVerse — variables.css
+   ============================================================
+   TWO DELIBERATE PALETTES
+   General (light) — "water crystal / clear sky":
+     water   #EAF6FC   card #FFFFFF   ink (deep sea) #12303F
+     soft    #557687   accent (sky blue) #1495CE  error (coral) #D14343
+   Developer (dark) — "late-night IDE":
+     bg      #0D1220   panel #151C2F  text #D9E1F2
+     muted   #7C8AA8   accent (violet) #7C5CFF  error #FF6B6B
+   Fonts:
+     Sora           — display / UI (geometric humanist, distinctive)
+     Lora           — serif body for the General typing text (bookish)
+     JetBrains Mono — code / dev typing area
+   ============================================================ */
+
+:root {
+  --font-ui: "Sora", "Segoe UI", sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  /* Static palette anchors (used by the landing split regardless of theme) */
+  --paper: #EAF6FC;      /* crystal water */
+  --paper-card: #FFFFFF;
+  --paper-ink: #12303F;  /* deep sea ink */
+  --paper-soft: #557687;
+  --pine: #1495CE;       /* sky-blue accent (token name kept for stability) */
+  --rust: #D14343;       /* coral error */
+
+  --night: #0D1220;
+  --night-panel: #151C2F;
+  --night-text: #D9E1F2;
+  --night-muted: #7C8AA8;
+  --violet: #7C5CFF;
+  --night-error: #FF6B6B;
+
+  --gold: #D9A93C;
+
+  /* Language accents — one deliberate hex per language */
+  --lang-javascript: #E8C547; /* JS yellow */
+  --lang-python:     #4B8BBE; /* Python steel blue */
+  --lang-cpp:        #659AD2; /* C++ powder blue */
+  --lang-c:          #8C9EAE; /* C slate */
+  --lang-java:       #E76F3C; /* Java ember */
+  --lang-sql:        #3EA6B8; /* SQL teal */
+  --lang-css:        #5B7FE8; /* CSS periwinkle */
+  --lang-html:       #E65A2E; /* HTML flame */
+  --lang-typescript: #3178C6; /* TS blue */
+  --lang-go:         #00ADD8; /* Go cyan */
+  --lang-rust:       #CE6A28; /* Rust oxide */
+  --lang-csharp:     #9B4F96; /* C# plum */
+  --lang-symbols:    #FF5C93; /* Symbols pink */
+
+  /* Shape & motion */
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --speed: 220ms;
+  --ease: cubic-bezier(.33, 1, .68, 1);
+
+  --nav-h: 64px;
+  --tap: 44px;
+}
+
+/* ---- Theme-scoped tokens (light default) ---- */
+body[data-theme="light"] {
+  --bg: var(--paper);
+  --surface: var(--paper-card);
+  --surface-2: #DCEEF8;
+  --ink: var(--paper-ink);
+  --ink-soft: var(--paper-soft);
+  --accent: var(--pine);
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(20, 149, 206, 0.12);
+  --error: var(--rust);
+  --error-tint: rgba(209, 67, 67, 0.13);
+  --line: rgba(18, 48, 63, 0.14);
+  --shadow: 0 10px 30px -12px rgba(18, 48, 63, 0.25);
+  --focus-ring: var(--pine);
+  --type-font: var(--font-serif);
+  --kbd-bg: #DCEEF8;
+}
+
+body[data-theme="dark"] {
+  --bg: var(--night);
+  --surface: var(--night-panel);
+  --surface-2: #1D2740;
+  --ink: var(--night-text);
+  --ink-soft: var(--night-muted);
+  --accent: var(--violet);
+  --accent-contrast: #FFFFFF;
+  --accent-tint: rgba(124, 92, 255, 0.14);
+  --error: var(--night-error);
+  --error-tint: rgba(255, 107, 107, 0.16);
+  --line: rgba(217, 225, 242, 0.12);
+  --shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.6);
+  --focus-ring: var(--violet);
+  --type-font: var(--font-mono);
+  --kbd-bg: #1D2740;
+}
