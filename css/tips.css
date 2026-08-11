@@ -1,0 +1,166 @@
+/* TypeVerse — tips.css
+   Accordions, finger-map keyboard diagram, WPM scale. */
+
+.tips-subtitle {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 2.2rem 0 .9rem;
+}
+body[data-theme="light"] .tips-subtitle { font-family: var(--font-serif); font-style: italic; }
+
+.tips-panel { margin-top: 1rem; display: flex; flex-direction: column; gap: .55rem; }
+
+/* ---------- Accordion (open/close via event delegation in tips.js) ---------- */
+.accordion {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+.accordion__head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  text-align: left;
+  padding: .95rem 1.1rem;
+  min-height: var(--tap);
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--ink);
+  transition: background-color var(--speed) var(--ease);
+}
+.accordion__head:hover { background: var(--accent-tint); }
+.accordion__chev {
+  flex: 0 0 auto;
+  transition: transform var(--speed) var(--ease);
+  color: var(--ink-soft);
+}
+.accordion.is-open .accordion__chev { transform: rotate(180deg); }
+.accordion__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms var(--ease);
+}
+.accordion.is-open .accordion__body { grid-template-rows: 1fr; }
+.accordion__inner {
+  overflow: hidden;
+  padding-inline: 1.1rem;
+  color: var(--ink-soft);
+  font-size: .9rem;
+  line-height: 1.65;
+}
+.accordion.is-open .accordion__inner { padding-bottom: 1rem; }
+.accordion__inner code {
+  font-family: var(--font-mono);
+  font-size: .82em;
+  background: var(--kbd-bg);
+  padding: .08em .4em;
+  border-radius: 4px;
+}
+
+/* ---------- Finger diagram ---------- */
+.finger-diagram .kb-key { cursor: default; }
+
+/* (spacebar/modifier keycap styles are shared with the Results heatmap —
+   defined once in components.css to avoid duplicate rule targets) */
+.finger-diagram .kb-key--home {
+  border-width: 2px;
+  border-color: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+}
+/* finger group tints */
+.finger-diagram .fg-lp { background: color-mix(in srgb, #B3402E 18%, var(--surface-2)); }
+.finger-diagram .fg-lr { background: color-mix(in srgb, #D9A93C 20%, var(--surface-2)); }
+.finger-diagram .fg-lm { background: color-mix(in srgb, #2E8B57 18%, var(--surface-2)); }
+.finger-diagram .fg-li { background: color-mix(in srgb, #3EA6B8 18%, var(--surface-2)); }
+.finger-diagram .fg-ri { background: color-mix(in srgb, #5B7FE8 18%, var(--surface-2)); }
+.finger-diagram .fg-rm { background: color-mix(in srgb, #7C5CFF 18%, var(--surface-2)); }
+.finger-diagram .fg-rr { background: color-mix(in srgb, #9B4F96 18%, var(--surface-2)); }
+.finger-diagram .fg-rp { background: color-mix(in srgb, #FF5C93 18%, var(--surface-2)); }
+
+.finger-diagram .kb-key[data-finger]:hover::after {
+  content: attr(data-finger);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: .66rem;
+  padding: .2rem .5rem;
+  border-radius: 5px;
+  white-space: nowrap;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.finger-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .4rem .9rem;
+  font-size: .72rem;
+  color: var(--ink-soft);
+  margin-top: .6rem;
+}
+.finger-legend span { display: inline-flex; align-items: center; gap: .3rem; }
+.finger-legend i {
+  width: 10px; height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* ---------- WPM scale ---------- */
+.wpm-scale { padding-top: .4rem; }
+.wpm-scale__bar {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  /* built from the app's own two accents, not a rainbow */
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--pine) 30%, var(--bg)) 0%,
+    var(--pine) 45%,
+    color-mix(in srgb, var(--pine) 50%, var(--violet)) 65%,
+    var(--violet) 85%,
+    var(--gold) 100%);
+}
+.wpm-scale__you {
+  position: absolute;
+  top: -5px;
+  width: 4px;
+  height: 24px;
+  border-radius: 2px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--bg);
+  transform: translateX(-50%);
+}
+.wpm-scale__marks {
+  position: relative;
+  height: 2.4em;
+  margin-top: .35rem;
+  font-size: .68rem;
+  color: var(--ink-soft);
+}
+.wpm-scale__mark {
+  position: absolute;
+  transform: translateX(-50%);
+  text-align: center;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.wpm-scale__mark b { display: block; color: var(--ink); font-family: var(--font-mono); }
+
+.your-level {
+  margin-top: 1.4rem;
+  font-size: 1rem;
+  text-align: center;
+  padding: .9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  color: var(--ink-soft);
+}
+.your-level strong { color: var(--accent); font-size: 1.1em; }
