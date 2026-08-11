@@ -1,0 +1,62 @@
+/* TypeVerse — animations.css
+   SINGLE home for every @keyframes in the app. No other CSS file defines
+   keyframes, so no animation can be silently overridden by a later file.
+   (Grep check: `@keyframes` appears only in this file.) */
+
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drawer-drop {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes settings-slide {
+  from { transform: translateX(30px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes results-pop {
+  0%   { opacity: 0; transform: scale(.92) translateY(14px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes skeleton-shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+@keyframes gold-shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -20% 0; }
+}
+
+@keyframes pb-bounce {
+  0%   { transform: scale(.8); opacity: 0; }
+  55%  { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* The one and only caret pulse: eases down to 0.15 (never fully off) */
+@keyframes caret-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .15; }
+}
+
+/* ---------- prefers-reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .caret { animation: none !important; opacity: 1 !important; }
+}
