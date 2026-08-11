@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TypeVerse — Typing for Everyone &amp; Developers</title>
+<meta name="description" content="TypeVerse is a dual-audience typing speed test: a warm, paper-and-ink space for everyone, and a midnight IDE arena for developers with real code in 12 languages.">
+<link rel="icon" type="image/svg+xml" href="Assets/Favicon/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/typing.css">
+<link rel="stylesheet" href="css/tips.css">
+</head>
+<body data-theme="light" data-view="landing">
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar" id="navbar">
+  <div class="navbar__left">
+    <button class="logo" id="logo-btn" aria-label="TypeVerse home">
+      <span class="logo__bracket">&lt;</span><span class="logo__word">Type<span class="logo__accent">Verse</span></span><span class="logo__bracket">/&gt;</span>
+    </button>
+    <span class="mode-badge" id="mode-badge" hidden>EVERYONE</span>
+  </div>
+
+  <nav class="navbar__center" aria-label="Primary">
+    <button class="nav-link" data-nav="test">
+      <svg class="nav-link__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+      <span>Test</span>
+    </button>
+    <button class="nav-link" data-nav="leaderboard">
+      <svg class="nav-link__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 2 5h1M17 6h3a2 2 0 0 1-2 5h-1"/></svg>
+      <span>Leaderboard</span>
+    </button>
+    <button class="nav-link" data-nav="history">
+      <svg class="nav-link__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <span>History</span>
+    </button>
+    <button class="nav-link" data-nav="tips">
+      <svg class="nav-link__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.55 1 1.3 1 2.5h6c0-1.2.4-1.95 1-2.5A6 6 0 0 0 12 3z"/></svg>
+      <span>Tips</span>
+    </button>
+  </nav>
+
+  <div class="navbar__right">
+    <a class="icon-btn" id="github-link" href="https://github.com/TajkirHossen-14/TypeVerse" target="_blank" rel="noopener noreferrer" aria-label="TypeVerse on GitHub">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+    </a>
+    <button class="icon-btn" id="settings-btn" aria-label="Open settings" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <button class="icon-btn" id="theme-btn" aria-label="Toggle theme">
+      <svg id="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg id="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="icon-btn hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+      <span class="hamburger__bar"></span>
+      <span class="hamburger__bar"></span>
+      <span class="hamburger__bar"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile nav drawer -->
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" hidden>
+  <button class="nav-link nav-link--drawer" data-nav="test">
+    <svg class="nav-link__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+    <span>Test</span>
+  </button>
+  <button class="nav-link nav-link--drawer" data-nav="leaderboard">
+    <svg class="nav-link__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 2 5h1M17 6h3a2 2 0 0 1-2 5h-1"/></svg>
+    <span>Leaderboard</span>
+  </button>
+  <button class="nav-link nav-link--drawer" data-nav="history">
+    <svg class="nav-link__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+    <span>History</span>
+  </button>
+  <button class="nav-link nav-link--drawer" data-nav="tips">
+    <svg class="nav-link__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.55 1 1.3 1 2.5h6c0-1.2.4-1.95 1-2.5A6 6 0 0 0 12 3z"/></svg>
+    <span>Tips</span>
+  </button>
+  <div class="mobile-drawer__sep" aria-hidden="true"></div>
+  <div class="mobile-drawer__actions">
+    <button class="drawer-action" id="drawer-settings-btn">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+      <span>Settings</span>
+    </button>
+    <button class="drawer-action" id="drawer-theme-btn">
+      <svg id="drawer-icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg id="drawer-icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span>Theme</span>
+    </button>
+    <a class="drawer-action" href="https://github.com/TajkirHossen-14/TypeVerse" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- ================= LANDING ================= -->
+  <section class="view view--active" id="view-landing" aria-label="Choose your world">
+    <div class="landing-split" id="landing-split">
+      <button class="landing-half landing-half--general" id="pick-general">
+        <span class="landing-half__eyebrow">The quiet room</span>
+        <h1 class="landing-half__title">For Everyone</h1>
+        <p class="landing-half__desc">Words, quotes and paragraphs on warm paper. Three difficulty tiers, one calm caret, nothing in your way.</p>
+        <span class="landing-half__cta">Start typing &rarr;</span>
+        <span class="landing-half__sample" aria-hidden="true">the quick brown fox jumps over the lazy dog</span>
+      </button>
+      <div class="landing-seam" aria-hidden="true"><span class="landing-seam__logo">&lt;/&gt;</span></div>
+      <button class="landing-half landing-half--dev" id="pick-dev">
+        <span class="landing-half__eyebrow">The late-night IDE</span>
+        <h1 class="landing-half__title">For Developers</h1>
+        <p class="landing-half__desc">Real code in 12 languages plus a symbols gauntlet. Every brace, every semicolon, every ::turbofish counts.</p>
+        <span class="landing-half__cta">Enter the arena &rarr;</span>
+        <span class="landing-half__sample" aria-hidden="true">const wpm = (chars / 5) / minutes;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= TEST ================= -->
+  <section class="view" id="view-test" aria-label="Typing test">
+    <div class="container">
+
+      <div class="test-config" id="config-general" hidden>
+        <div class="seg" id="type-tabs" role="tablist" aria-label="Test type">
+          <button class="seg__btn is-active" data-type="words" role="tab" aria-selected="true">Words</button>
+          <button class="seg__btn" data-type="time" role="tab" aria-selected="false">Time</button>
+          <button class="seg__btn" data-type="quotes" role="tab" aria-selected="false">Quotes</button>
+          <button class="seg__btn" data-type="paragraphs" role="tab" aria-selected="false">Paragraphs</button>
+        </div>
+        <span class="config-divider" id="config-divider-1" aria-hidden="true"></span>
+        <div class="seg seg--sub" id="opt-words" aria-label="Word count">
+          <button class="seg__btn" data-words="10">10</button>
+          <button class="seg__btn is-active" data-words="25">25</button>
+          <button class="seg__btn" data-words="50">50</button>
+          <button class="seg__btn" data-words="100">100</button>
+        </div>
+        <div class="seg seg--sub" id="opt-time" hidden aria-label="Time limit">
+          <button class="seg__btn" data-time="15">15s</button>
+          <button class="seg__btn is-active" data-time="30">30s</button>
+          <button class="seg__btn" data-time="60">60s</button>
+          <button class="seg__btn" data-time="120">120s</button>
+        </div>
+        <span class="config-divider" id="config-divider-2" aria-hidden="true"></span>
+        <div class="seg seg--sub" id="difficulty-tabs" aria-label="Difficulty">
+          <button class="seg__btn" data-diff="easy">Easy</button>
+          <button class="seg__btn is-active" data-diff="medium">Medium</button>
+          <button class="seg__btn" data-diff="hard">Hard</button>
+        </div>
+      </div>
+
+      <div class="test-config" id="config-dev" hidden>
+        <div class="lang-strip" id="lang-strip" role="tablist" aria-label="Language"></div>
+      </div>
+
+      <div class="custom-pill" id="custom-pill" hidden>
+        <span>Custom text active &middot; time mode</span>
+        <button id="custom-pill-clear" aria-label="Clear custom text">&times;</button>
+      </div>
+
+      <div class="live-stats" id="live-stats">
+        <div class="stat"><span class="stat__value" id="stat-wpm">0</span><span class="stat__label">WPM</span></div>
+        <div class="stat"><span class="stat__value" id="stat-acc">100%</span><span class="stat__label">ACC</span></div>
+        <div class="stat stat--timer"><span class="stat__value" id="stat-timer">0:00</span><span class="stat__label">TIMER</span></div>
+        <div class="stat stat--errors"><span class="stat__value" id="stat-errors">0</span><span class="stat__label">ERRORS</span></div>
+        <div class="stat stat--streak"><span class="stat__value" id="stat-streak">0</span><span class="stat__label">STREAK</span></div>
+      </div>
+
+      <div class="typing-box" id="typing-box">
+        <div class="typing-scroll" id="typing-scroll">
+          <div class="text-display" id="text-display" aria-label="Text to type"></div>
+          <div class="caret" id="caret" aria-hidden="true"></div>
+        </div>
+        <div class="focus-overlay" id="focus-overlay" hidden>
+          <p>Click here or press any key to focus</p>
+        </div>
+      </div>
+
+      <div class="test-actions">
+        <button class="btn btn--ghost" id="restart-btn">&#8635; Restart</button>
+        <button class="btn btn--ghost" id="newtext-btn">&#10022; New Text</button>
+        <p class="key-hints"><kbd>Tab</kbd> restart &nbsp;&middot;&nbsp; <kbd>Ctrl</kbd>+<kbd>Enter</kbd> new text</p>
+      </div>
+
+      <div class="chart-wrap" id="chart-wrap" hidden>
+        <canvas id="wpm-chart" height="160" aria-label="WPM over time chart" role="img"></canvas>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= LEADERBOARD ================= -->
+  <section class="view" id="view-leaderboard" aria-label="Leaderboard">
+    <div class="container container--narrow">
+      <h2 class="view-title">Leaderboard</h2>
+      <div class="seg" id="lb-audience-tabs" role="tablist" aria-label="Audience">
+        <button class="seg__btn is-active" data-lb-aud="general" role="tab" aria-selected="true">Everyone</button>
+        <button class="seg__btn" data-lb-aud="dev" role="tab" aria-selected="false">Developers</button>
+      </div>
+      <div class="lang-strip lang-strip--lb" id="lb-lang-tabs" hidden role="tablist" aria-label="Language"></div>
+      <div class="lb-table-wrap" id="lb-table-wrap"></div>
+    </div>
+  </section>
+
+  <!-- ================= HISTORY ================= -->
+  <section class="view" id="view-history" aria-label="History">
+    <div class="container container--narrow">
+      <div class="history-head">
+        <h2 class="view-title">History</h2>
+        <div class="export-group" id="export-group">
+          <button class="btn btn--ghost" id="export-csv" data-tip="">CSV</button>
+          <button class="btn btn--ghost" id="export-png" data-tip="">PNG Card</button>
+          <button class="btn btn--ghost" id="export-print" data-tip="">Print / PDF</button>
+        </div>
+      </div>
+      <p class="trend-line" id="trend-line"></p>
+      <div class="history-cards" id="history-cards"></div>
+    </div>
+  </section>
+
+  <!-- ================= TIPS ================= -->
+  <section class="view" id="view-tips" aria-label="Tips and technique">
+    <div class="container container--narrow">
+      <h2 class="view-title">Tips &amp; Technique</h2>
+      <div class="seg" id="tips-tabs" role="tablist" aria-label="Audience">
+        <button class="seg__btn is-active" data-tips-tab="general" role="tab" aria-selected="true">For Everyone</button>
+        <button class="seg__btn" data-tips-tab="dev" role="tab" aria-selected="false">For Developers</button>
+      </div>
+      <div class="tips-panel" id="tips-panel-general"></div>
+      <div class="tips-panel" id="tips-panel-dev" hidden></div>
+
+      <h3 class="tips-subtitle">Home row &amp; finger map</h3>
+      <div class="finger-diagram" id="finger-diagram"></div>
+
+      <h3 class="tips-subtitle">Where do you stand?</h3>
+      <div class="wpm-scale" id="wpm-scale"></div>
+      <p class="your-level" id="your-level"></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer" id="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <span class="footer__logo"><span class="logo__bracket">&lt;</span><span class="logo__word">Type<span class="logo__accent">Verse</span></span><span class="logo__bracket">/&gt;</span></span>
+      <p class="footer__tag">Two worlds. One keyboard. Type faster in both.</p>
+    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <button class="footer__link" data-nav="test">Test</button>
+      <button class="footer__link" data-nav="leaderboard">Leaderboard</button>
+      <button class="footer__link" data-nav="history">History</button>
+      <button class="footer__link" data-nav="tips">Tips</button>
+      <a class="footer__link" href="https://github.com/TajkirHossen-14/TypeVerse" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+  <p class="footer__copy">&copy; 2026 TypeVerse. All Rights Reserved.</p>
+</footer>
+
+<!-- ================= RESULTS OVERLAY ================= -->
+<div class="overlay" id="results-overlay" hidden>
+  <div class="overlay__backdrop" id="results-backdrop"></div>
+  <div class="results-card" role="dialog" aria-modal="true" aria-labelledby="results-title">
+    <button class="overlay__close" id="results-close" aria-label="Close results">&times;</button>
+    <p class="results-card__context" id="results-context"></p>
+    <h2 id="results-title" class="sr-only">Test results</h2>
+    <div class="results-hero">
+      <div class="results-wpm"><span id="res-wpm">0</span><small>WPM</small></div>
+      <div class="results-rating" id="res-rating">—</div>
+    </div>
+    <p class="pb-line" id="pb-line"></p>
+    <div class="results-grid">
+      <div class="results-cell"><span id="res-acc">—</span><small>Accuracy</small></div>
+      <div class="results-cell"><span id="res-errors">—</span><small>Errors</small></div>
+      <div class="results-cell"><span id="res-streak">—</span><small>Best streak</small></div>
+      <div class="results-cell"><span id="res-chars">—</span><small>Characters</small></div>
+      <div class="results-cell"><span id="res-time">—</span><small>Time</small></div>
+    </div>
+    <div class="heatmap" id="heatmap"></div>
+    <p class="weak-keys" id="weak-keys"></p>
+    <div class="results-actions">
+      <button class="btn btn--primary" id="res-again">Try Again</button>
+      <button class="btn btn--ghost" id="res-new">New Text</button>
+      <button class="btn btn--ghost" id="res-lb">Leaderboard</button>
+      <button class="btn btn--ghost" id="res-copy">Copy Result</button>
+    </div>
+    <form class="save-form" id="save-form">
+      <input type="text" id="save-name" maxlength="18" placeholder="Your name" aria-label="Your name">
+      <button class="btn btn--primary" type="submit" id="save-btn">Save Score</button>
+    </form>
+  </div>
+</div>
+
+<!-- ================= SETTINGS PANEL ================= -->
+<div class="drawer-backdrop" id="settings-backdrop" hidden></div>
+<aside class="settings-panel" id="settings-panel" aria-label="Settings" hidden>
+  <div class="settings-panel__head">
+    <h2>Settings</h2>
+    <button class="overlay__close" id="settings-close" aria-label="Close settings">&times;</button>
+  </div>
+
+  <label class="setting-row">
+    <span class="setting-row__text"><strong>Sound</strong><small>Procedural key clicks &amp; fanfares</small></span>
+    <input type="checkbox" id="set-sound" class="switch">
+  </label>
+  <label class="setting-row">
+    <span class="setting-row__text"><strong>Rage Mode</strong><small>Auto-restart on first error</small></span>
+    <input type="checkbox" id="set-rage" class="switch">
+  </label>
+  <label class="setting-row">
+    <span class="setting-row__text"><strong>Zen Mode</strong><small>Hide live stats until the end</small></span>
+    <input type="checkbox" id="set-zen" class="switch">
+  </label>
+  <label class="setting-row">
+    <span class="setting-row__text"><strong>Sudden Death</strong><small>First error ends the test</small></span>
+    <input type="checkbox" id="set-sudden" class="switch">
+  </label>
+
+  <div class="setting-block">
+    <label class="setting-row setting-row--stack" for="custom-text-input">
+      <span class="setting-row__text"><strong>Custom Text</strong><small>Paste your own text or code (time mode only)</small></span>
+    </label>
+    <textarea id="custom-text-input" rows="4" placeholder="Paste anything you want to drill..."></textarea>
+    <div class="setting-block__row">
+      <button class="btn btn--primary" id="custom-apply">Use this text</button>
+      <button class="btn btn--ghost" id="custom-clear">Clear</button>
+    </div>
+  </div>
+
+  <p class="settings-shortcuts">
+    <kbd>Tab</kbd> restart &middot; <kbd>Ctrl</kbd>+<kbd>Enter</kbd> new text &middot; <kbd>Esc</kbd> close &middot;
+    <kbd>Ctrl</kbd>+<kbd>/</kbd> settings &middot; <kbd>Ctrl</kbd>+<kbd>L</kbd> leaderboard &middot; <kbd>Ctrl</kbd>+<kbd>H</kbd> history
+  </p>
+</aside>
+
+<!-- Print-only report -->
+<section id="print-report" aria-hidden="true"></section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<input type="text" id="ghost-input" class="ghost-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-hidden="true" tabindex="-1">
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
