@@ -395,8 +395,8 @@ function showResults() {
   pb.classList.toggle('is-newbest', r.isNewBest);
   if (r.isNewBest) {
     pb.textContent = r.prevBest !== null
-      ? `\u2605 New personal best! Previous: ${Math.round(r.prevBest)} WPM`
-      : '\u2605 New personal best!';
+      ? `\u2605 New Personal Best! Previous: ${Math.round(r.prevBest)} WPM`
+      : '\u2605 New Personal Best!';
   } else {
     pb.textContent = r.prevBest !== null ? `Your best: ${Math.round(r.prevBest)} WPM` : '';
   }
