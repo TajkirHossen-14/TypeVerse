@@ -1,6 +1,6 @@
 <div align="center">
 <p align="center">
-  <img src="" alt="TypeVerse Banner" width="100%">
+  <img src="Assets\Banner\TypeVerse_Banner.png" alt="TypeVerse Banner" width="100%">
 </p>
   
   # \<TypeVerse/\> 
