@@ -444,7 +444,7 @@ main { min-height: calc(100dvh - var(--nav-h)); }
   #github-link, #settings-btn, #theme-btn { display: none; }
   .navbar { grid-template-columns: minmax(0, 1fr) auto; }
   .navbar__left { overflow: hidden; }
-  .logo { font-size: 1.23rem; }
+  .logo { font-size: 1.24rem; }
   .mode-badge {
     overflow: hidden;
     text-overflow: ellipsis;
