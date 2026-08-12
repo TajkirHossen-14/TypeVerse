@@ -58,7 +58,7 @@ main { min-height: calc(100dvh - var(--nav-h)); }
 .logo {
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 1.06rem;
+  font-size: 1.21rem;
   letter-spacing: -0.01em;
   color: var(--ink);
   min-height: var(--tap);
@@ -444,7 +444,7 @@ main { min-height: calc(100dvh - var(--nav-h)); }
   #github-link, #settings-btn, #theme-btn { display: none; }
   .navbar { grid-template-columns: minmax(0, 1fr) auto; }
   .navbar__left { overflow: hidden; }
-  .logo { font-size: 1.08rem; }
+  .logo { font-size: 1.23rem; }
   .mode-badge {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -452,7 +452,7 @@ main { min-height: calc(100dvh - var(--nav-h)); }
   }
 }
 @media (max-width: 420px) {
-  .logo { font-size: 1rem; }
+  .logo { font-size: 1.10rem; }
   .mode-badge { font-size: .56rem; max-width: 28vw; }
 }
 
