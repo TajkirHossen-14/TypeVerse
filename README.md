@@ -60,16 +60,16 @@ Most typing test sites treat every user the same – a casual typist and a backe
 - Dark, IDE-inspired theme
 ### 🔗 Shared Features
  
-- **Live stats** — WPM, accuracy, timer, errors, and streak, updating in real time
-- **WPM graph** — a Canvas-drawn curve showing your speed over the course of the test
-- **Keyboard heatmap** — see exactly which keys trip you up most
-- **Results breakdown** — performance rating (Beginner → God Mode), personal best comparison, shareable result summary
+- **Live Stats** — WPM, accuracy, timer, errors, and streak, updating in real time
+- **WPM Graph** — a Canvas-drawn curve showing your speed over the course of the test
+- **Keyboard Heatmap** — see exactly which keys trip you up most
+- **Results Breakdown** — performance rating (Beginner → God Mode), personal best comparison, shareable result summary
 - **Leaderboard** — separate boards for General and Developer modes, with per-language filtering
-- **Session history** — your last 10 tests with mini trend charts
-- **Special modes** — Rage Mode, Zen Mode, Sudden Death
-- **Custom text practice** — paste your own text or code to train on
-- **Sound feedback** — procedurally generated audio, no sound files
-- **Tips & technique guide** — an interactive keyboard diagram and speed advice for both audiences
+- **Session History** — your last 10 tests with mini trend charts
+- **Special Modes** — Rage Mode, Zen Mode, Sudden Death
+- **Custom Text Practice** — paste your own text or code to train on
+- **Sound Feedback** — procedurally generated audio, no sound files
+- **Tips & Technique Guide** — an interactive keyboard diagram and speed advice for both audiences
 - Fully responsive, keyboard-shortcut-driven, and built to run entirely offline
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=95cbe7&height=2&section=header"/>
