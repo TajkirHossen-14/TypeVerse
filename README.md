@@ -3,7 +3,7 @@
   <img src="Assets\Banner\TypeVerse_Banner.png" alt="TypeVerse Banner" width="100%">
 </p>
   
-  # \<TypeVerse/\> 
+  # [\<TypeVerse/\>](https://typeverse-theta.vercel.app) 
 
 ### A Dual-audience Typing Speed Test
 
