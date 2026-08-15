@@ -154,9 +154,9 @@ Visit `http://localhost:8000` and start typing.
  
 TypeVerse is fully static, so any of the following work with no build step:
  
-- **GitHub Pages** — push to a GitHub repo, then enable it under Settings → Pages → Deploy from branch
-- **Vercel** — import the repo at [vercel.com](https://vercel.com), set Framework Preset to "Other", leave the build command and output directory blank, and deploy
-- **Netlify** — import the repo at [netlify.com](https://netlify.com), leave the build command blank, set the publish directory to `.`, and deploy
+- **GitHub Pages** — Push to a GitHub repo, then enable it under Settings → Pages → Deploy from branch
+- **Vercel** — Import the repo at [vercel.com](https://vercel.com), set Framework Preset to "Other", leave the build command and output directory blank, and deploy
+- **Netlify** — Import the repo at [netlify.com](https://netlify.com), leave the build command blank, set the publish directory to `.`, and deploy
  
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=95cbe7&height=2&section=header"/>
  
