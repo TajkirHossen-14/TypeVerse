@@ -740,6 +740,23 @@ function bindEvents() {
 }
 
 /* =====================================================================
+   Offline support (service worker + online/offline status)
+   ===================================================================== */
+function initOffline() {
+  window.addEventListener('offline', () => toast('You are offline — TypeVerse still works'));
+  window.addEventListener('online', () => toast('Back online'));
+
+  if (!('serviceWorker' in navigator)) return;
+  const firstInstall = !navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('./sw.js')
+    .then(() => navigator.serviceWorker.ready)
+    .then(() => {
+      if (firstInstall) toast('Offline ready — TypeVerse works without internet');
+    })
+    .catch(() => { /* offline caching is optional; the app still runs */ });
+}
+
+/* =====================================================================
    Init
    ===================================================================== */
 function init() {
@@ -761,6 +778,7 @@ function init() {
   initTips();
   renderHistory();
   bindEvents();
+  initOffline();
   switchView('landing');
 }
 
