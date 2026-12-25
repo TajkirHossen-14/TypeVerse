@@ -70,6 +70,7 @@ Most typing test sites treat every user the same – a casual typist and a backe
 - **Custom Text Practice** — Paste your own text or code to train on
 - **Sound Feedback** — Procedurally generated audio, no sound files
 - **Tips & Technique Guide** — An interactive keyboard diagram and speed advice for both audiences
+- **Offline & Installable** — a service worker precaches the whole app (plus Google Fonts at runtime), so TypeVerse opens and works with no internet and can be installed as an app
 - Fully responsive, keyboard-shortcut-driven, and built to run entirely offline
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=95cbe7&height=2&section=header"/>
@@ -118,9 +119,13 @@ TypeVerse/
 │   ├── sound.js            
 │   └── tips.js             
 │
+├── manifest.webmanifest    
+├── sw.js                   
+│
 ├── Assets/
 │   ├── Banner/             
-│   └── Favicon/            
+│   ├── Favicon/            
+│   └── Icon/               
 │
 ├── LICENSE                 
 │
