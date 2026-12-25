@@ -1,0 +1,36 @@
+{
+  "name": "TypeVerse – Typing for Everyone & Developers",
+  "short_name": "TypeVerse",
+  "description": "A dual-audience typing speed test: a warm, paper-and-ink space for everyone, and a midnight IDE arena for developers with real code in 12 languages.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EAF6FC",
+  "theme_color": "#1495CE",
+  "icons": [
+    {
+      "src": "Assets/Icon/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "Assets/Icon/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "Assets/Icon/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "Assets/Favicon/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
